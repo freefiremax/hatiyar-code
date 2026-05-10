@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "hatiyar.in"
+version = "1.0.0"
+id = "artifacts/hatiyar"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18212
+
+[services.development]
+run = "pnpm --filter @workspace/hatiyar run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hatiyar", "run", "build" ]
+publicDir = "artifacts/hatiyar/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18212"
+BASE_PATH = "/"
